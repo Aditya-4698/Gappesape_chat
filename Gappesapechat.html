@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gappesappe Chat</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body,
+        html {
+            width: 100%;
+            height: 100%;
+        }
+
+        
+        .main {
+            display: flex;
+            height: 100vh;
+            background: #000;
+        }
+
+        
+        .lside {
+            width: 60px;
+            background: #000;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 10px 0;
+            flex-shrink: 0;
+        }
+
+        .lside i {
+            color: white;
+            margin: 20px 0;
+            cursor: pointer;
+            position: relative;
+        }
+
+        
+        .lside i[data-name]::after {
+            content: attr(data-name);
+            position: absolute;
+            left: 50px;
+            background: rgba(95, 94, 94, 0.85);
+            color: #fff;
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-size: 10px;
+            opacity: 0;
+            transition: opacity 0.2s;
+            white-space: nowrap;
+            pointer-events: none;
+        }
+
+        .lside i:hover::after {
+            opacity: 1;
+        }
+
+       
+        .chat-list {
+            width: 350px;
+            background: #434040;
+            overflow-y: auto;
+            flex-shrink: 0;
+        }
+
+        .chat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            background: #2c2c2c;
+            color: white;
+        }
+
+        .search-bar {
+            padding: 10px;
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            background: #333;
+            color: white;
+        }
+
+        .chat-item {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            background: rgba(25, 22, 21, 0.7);
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .chat-item:hover {
+            background: steelblue;
+        }
+
+        .chat-avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: gray;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+        }
+
+        .chat-info {
+            flex: 1;
+        }
+
+        .chat-info h5 {
+            color: white;
+            font-size: 15px;
+        }
+
+        .chat-info .last-message {
+            font-size: 12px;
+            color: #ccc;
+        }
+
+        
+        .chat-page {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: #1c1c1c;
+        }
+
+        
+        .chat-head {
+            background: #5e5b5b;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 15px;
+        }
+
+        .chat-head .chat-avatar {
+            margin-right: 10px;
+        }
+
+        .chat-head .chat-title {
+            color: white;
+            font-size: 16px;
+        }
+
+        .chat-head .head-actions i {
+            color: white;
+            margin-left: 15px;
+            cursor: pointer;
+        }
+
+        
+        .chat-content {
+            flex: 1;
+            padding: 10px;
+            background: url('v830-sasi-29.jpg') no-repeat center center;
+            background-size: cover;
+            overflow-y: auto;
+            margin-top: 5px;
+        }
+
+        .message {
+            max-width: 70%;
+            margin-bottom: 10px;
+            padding: 3px 10px 4px 10px;
+            padding-top: 5px;
+            border-radius: 15px;
+            position: relative;
+            color: white;
+            font-size: 15px;
+           
+        }
+
+        .sent {
+            background: #026b59;
+            border-radius: 18px 18px 18px 0;
+            align-self: flex-start;
+        }
+
+        .received {
+            background: #076862;
+            border-radius: 18px 18px 0 18px;
+            align-self: flex-end;
+            margin-left: auto;
+            
+        }
+
+        .message-time {
+            font-size: 10px;
+            color: #ccc;
+            margin-top: 5px;
+            text-align: right;
+        }
+
+        
+        .chat-footer {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            background: #2d2c2c;
+        }
+
+        .chat-footer button {
+            background: #434242;
+            border: none;
+            padding: 10px;
+            margin-right: 8px;
+            border-radius: 5px;
+            cursor: pointer;
+            color: white;
+        }
+
+        .chat-footer input {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            background: #2d2c2c;
+            color: white;
+        }
+
+        /* ====== RESPONSIVE ====== */
+        @media (max-width: 768px) {
+            .chat-list {
+                display: none;
+            }
+
+            .lside {
+                width: 50px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .lside {
+                flex-direction: row;
+                justify-content: space-around;
+                height: 50px;
+                width: 100%;
+            }
+
+            .main {
+                flex-direction: column;
+            }
+
+            .chat-footer input {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="main">
+
+        
+        <div class="lside">
+            <i class="fa-brands fa-whatsapp fa-2x" data-name="Gappesappe"></i>
+            <i class="fa-solid fa-bars fa-lg" data-name="Menu"></i>
+            <i class="fa-solid fa-comment-dots fa-lg" data-name="Chats"></i>
+            <i class="fa-solid fa-phone fa-lg" data-name="Calls"></i>
+            <i class="fa-solid fa-circle-notch fa-lg" data-name="Status"></i>
+            <i class="fa-regular fa-star fa-lg" data-name="Starred"></i>
+            <i class="fa-solid fa-box-archive fa-lg" data-name="Archive"></i>
+            <i class="fa-solid fa-gear fa-lg" data-name="Settings"></i>
+            <i class="fa-solid fa-user fa-lg" data-name="Profile"></i>
+        </div>
+
+        <!-- Chat List -->
+        <div class="chat-list">
+            <div class="chat-header">
+                <h2>Chats</h2>
+                <div>
+                    <i class="fa-solid fa-person-circle-plus"></i>
+                    <i class="fa-solid fa-circle-chevron-down"></i>
+                </div>
+            </div>
+
+            <div class="search-bar">
+                <input type="text" placeholder="Search or start a new chat">
+            </div>
+
+            <!-- Sample Chat Item -->
+            <div class="chat-item">
+                <div class="chat-avatar">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+                <div class="chat-info">
+                    <h5>Aditya Raj</h5>
+                    <div class="last-message"><i class="fa-solid fa-check-double" style="color:#74C0FC;"></i> Radhey
+                        Radhey</div>
+                </div>
+            </div>
+
+            <div class="chat-item">
+                <div class="chat-avatar">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+                <div class="chat-info">
+                    <h5>Anshu</h5>
+                    <div class="last-message">Radhey Radhey</div>
+                </div>
+            </div>
+            <div class="chat-item">
+                <div class="chat-avatar">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+                <div class="chat-info">
+                    <h5>Nishu</h5>
+                    <div class="last-message">Radhey Radhey</div>
+                </div>
+            </div>
+            <div class="chat-item">
+                <div class="chat-avatar">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+                <div class="chat-info">
+                    <h5>Priyanshu</h5>
+                    <div class="last-message">Radhey Radhey</div>
+                </div>
+            </div>
+            <div class="chat-item">
+                <div class="chat-avatar">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+                <div class="chat-info">
+                    <h5>Salony</h5>
+                    <div class="last-message">Radhey Radhey</div>
+                </div>
+            </div>
+            <div class="chat-item">
+                <div class="chat-avatar">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+                <div class="chat-info">
+                    <h5>Ajeet</h5>
+                    <div class="last-message">Radhey Radhey</div>
+                </div>
+            </div>
+            <div class="chat-item">
+                <div class="chat-avatar">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+                <div class="chat-info">
+                    <h5>Harsh</h5>
+                    <div class="last-message">Radhey Radhey</div>
+                </div>
+            </div>
+            <div class="chat-item">
+                <div class="chat-avatar">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+                <div class="chat-info">
+                    <h5>Raja</h5>
+                    <div class="last-message">Radhey Radhey</div>
+                </div>
+            </div>
+            <div class="chat-item">
+                <div class="chat-avatar">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+                <div class="chat-info">
+                    <h5>Radha</h5>
+                    <div class="last-message">Radhey Radhey</div>
+                </div>
+            </div>
+        </div>
+
+        
+        <div class="chat-page">
+            
+            <div class="chat-head">
+                <div style="display: flex; align-items: center;">
+                    <div class="chat-avatar"><i class="fa-solid fa-user"></i></div>
+                    <div class="chat-title">Aditya Raj</div>
+                </div>
+                <div class="head-actions">
+                    <i class="fa-solid fa-video"></i>
+                    <i class="fa-solid fa-phone"></i>
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </div>
+            </div>
+
+         
+            <div class="chat-content">
+                <div class="message sent">
+                    Radhey Radhey
+                    <div class="message-time">12:28 am</div>
+                </div>
+                <div class="message received">
+                    Radhey Radhey
+                    <div class="message-time">12:29 am <i class="fa-solid fa-check-double" style="color:#74C0FC;"></i>
+                    </div>
+                </div>
+                <div class="message sent">
+                    Radhey Radhey
+                    <div class="message-time">12:30 am</div>
+                </div>
+                 <div class="message received">
+                    Radhey Radhey
+                    <div class="message-time">12:30 am <i class="fa-solid fa-check-double" style="color:#74C0FC;"></i>
+                    </div>
+                </div>
+                <div class="message sent">
+                    Radhey Radhey
+                    <div class="message-time">12:30 am</div>
+                </div>
+                <div class="message received">
+                    Radhey Radhey
+                    <div class="message-time">12:30 am <i class="fa-solid fa-check-double" style="color:#74C0FC;"></i>
+                    </div>
+                </div><div class="message sent">
+                    Radhey Radhey
+                    <div class="message-time">12:30 am 
+                    </div>
+                </div>
+                <div class="message received">
+                    Radhey Radhey
+                    <div class="message-time">12:30 am <i class="fa-solid fa-check-double" style="color:#74C0FC;"></i>
+                    </div>
+                </div>
+                <div class="message sent">
+                    Radhey Radhey
+                    <div class="message-time">12:30 am 
+                    </div>
+                </div>
+            </div>
+
+            
+            <div class="chat-footer">
+                <button><i class="fa-regular fa-face-smile"></i></button>
+                <button><i class="fa-solid fa-paperclip"></i></button>
+                <button><i class="fa-solid fa-microphone"></i></button>
+                <input type="text" placeholder="Type a message">
+            </div>
+        </div>
+
+    </div>
+</body>
+
+</html>
